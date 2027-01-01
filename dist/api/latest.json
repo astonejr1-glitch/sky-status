@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2027-01-01T19:00:01Z",
-  "faa_update_time": "Fri Jan 1 18:59:07 2027 GMT",
+  "generated_utc": "2027-01-01T19:10:02Z",
+  "faa_update_time": "Fri Jan 1 19:09:29 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 1,
     "active_ground_delays": 1,
-    "active_arr_dep_delays": 0,
+    "active_arr_dep_delays": 1,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
     "disrupted_major_hubs": 1
@@ -27,7 +27,17 @@
       "type": "GROUND_DELAY"
     }
   ],
-  "arrival_departure_delays": [],
+  "arrival_departure_delays": [
+    {
+      "airport": "EGE",
+      "reason": "VOL:Compacted Demand",
+      "direction": "Departure",
+      "min_delay": "16 minutes",
+      "max_delay": "30 minutes",
+      "trend": "Increasing",
+      "type": "ARRIVAL_DEPARTURE_DELAY"
+    }
+  ],
   "commercial_closures": [],
   "ga_notices": [
     {
