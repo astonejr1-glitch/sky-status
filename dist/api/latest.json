@@ -1,28 +1,25 @@
 {
-  "generated_utc": "2027-01-01T15:30:02Z",
-  "faa_update_time": "Fri Jan 1 15:29:19 2027 GMT",
+  "generated_utc": "2027-01-01T15:40:01Z",
+  "faa_update_time": "Fri Jan 1 15:39:55 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 0,
+    "active_ground_stops": 1,
     "active_ground_delays": 0,
-    "active_arr_dep_delays": 1,
+    "active_arr_dep_delays": 0,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
     "disrupted_major_hubs": 1
   },
-  "ground_stops": [],
-  "ground_delays": [],
-  "arrival_departure_delays": [
+  "ground_stops": [
     {
-      "airport": "DFW",
-      "reason": "RWY:Construction",
-      "direction": "Departure",
-      "min_delay": "16 minutes",
-      "max_delay": "30 minutes",
-      "trend": "Increasing",
-      "type": "ARRIVAL_DEPARTURE_DELAY"
+      "airport": "LAS",
+      "reason": "low ceilings",
+      "end_time": "8:30 am PST",
+      "type": "GROUND_STOP"
     }
   ],
+  "ground_delays": [],
+  "arrival_departure_delays": [],
   "commercial_closures": [],
   "ga_notices": [
     {
@@ -78,21 +75,11 @@
       "name": "Dallas/Fort Worth International",
       "city": "Dallas-Fort Worth",
       "state": "TX",
-      "status": "DELAYS",
-      "color": "#f5be36",
-      "severity": 2,
-      "headline": "Departure delays 16 minutes\u201330 minutes (RWY:Construction)",
-      "events": [
-        {
-          "airport": "DFW",
-          "reason": "RWY:Construction",
-          "direction": "Departure",
-          "min_delay": "16 minutes",
-          "max_delay": "30 minutes",
-          "trend": "Increasing",
-          "type": "ARRIVAL_DEPARTURE_DELAY"
-        }
-      ]
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
     },
     {
       "iata": "DEN",
@@ -151,11 +138,17 @@
       "name": "Harry Reid International",
       "city": "Las Vegas",
       "state": "NV",
-      "status": "NORMAL (GA PPR)",
-      "color": "#4ade80",
-      "severity": 1,
-      "headline": "Normal commercial operations.",
+      "status": "GROUND STOP",
+      "color": "#ff3b5c",
+      "severity": 4,
+      "headline": "Ground Stop: low ceilings (until 8:30 am PST)",
       "events": [
+        {
+          "airport": "LAS",
+          "reason": "low ceilings",
+          "end_time": "8:30 am PST",
+          "type": "GROUND_STOP"
+        },
         {
           "airport": "LAS",
           "reason": "!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300",
