@@ -8,6 +8,8 @@ including index.html, 40 programmatic US hub airport delay pages, privacy.html, 
 import html
 import json
 import os
+import shutil
+import subprocess
 from pathlib import Path
 from core import collect_faa_status
 
@@ -17,6 +19,11 @@ SITE_URL = os.environ.get("SKY_SITE_URL", "https://astonejr1-glitch.github.io/sk
 GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
 ADSENSE_CLIENT_ID = os.environ.get("ADSENSE_CLIENT_ID", "").strip()
 APIFY_URL = os.environ.get("SKY_APIFY_URL", "").strip()
+PAY_WALLETS = [
+    ("btc", "BTC", "Bitcoin Network", "#f7931a", os.environ.get("PAY_BTC_ADDR", "").strip()),
+    ("sol", "SOL", "Solana Network", "#14f195", os.environ.get("PAY_SOL_ADDR", "").strip()),
+    ("eth", "ETH", "Ethereum Mainnet", "#627eea", os.environ.get("PAY_ETH_ADDR", "").strip()),
+]
 
 BASE_CSS = """
 :root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#4ade80;--warn:#ff8f2b;--red:#ff3b5c}
@@ -47,6 +54,12 @@ input.search{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
 .alert-box.stop{border-left-color:var(--red)}
 .faq-q{font-weight:700;color:#f8fafc;margin-top:10px;font-size:14px}
 .faq-a{font-size:13.5px;color:var(--muted);margin-top:3px}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.pay-card{background:#0b1220;border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.pay-qr{width:116px;height:116px;background:#fff;padding:6px;border-radius:8px;display:block}
+.pay-addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#cbd5e1;word-break:break-all;background:#111827;padding:6px 8px;border-radius:6px;border:1px solid var(--border);width:100%}
+.copy-btn{cursor:pointer;background:#172236;color:#e2e8f0;border:1px solid #2b3f5e;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;width:100%}
+.copy-btn:hover{background:#1f304c}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 """
 
@@ -96,6 +109,43 @@ def render_api_cta(rel_api_path: str) -> str:
         f'{btn}'
         '</div>'
     )
+
+
+def render_crypto_pay(rel_prefix: str = "") -> str:
+    active = [w for w in PAY_WALLETS if w[4]]
+    if not active:
+        return ""
+    cards = []
+    for key, sym, net, color, addr in active:
+        qr_path = f"{rel_prefix}qr/{key}.svg"
+        cards.append(
+            f'<div class="pay-card">'
+            f'<span class="pill" style="background:{color}22;color:{color}">{sym} · {html.escape(net)}</span>'
+            f'<img class="pay-qr" src="{qr_path}" alt="{sym} payment QR code" loading="lazy">'
+            f'<div class="pay-addr">{html.escape(addr)}</div>'
+            f'<button class="copy-btn" type="button" onclick="copyWallet(this,\'{html.escape(addr)}\')">Copy {sym} Address</button>'
+            f'</div>'
+        )
+    return (
+        '<h2 id="support">Support SkyStatus / Commercial API (BTC · SOL · ETH)</h2>'
+        '<div class="card">'
+        '<div class="meta">Keep live 10-minute FAA NAS telemetry free and ad-light — or fund commercial API usage directly via crypto:</div>'
+        f'<div class="pay-grid">{"".join(cards)}</div>'
+        '</div>'
+    )
+
+
+COPY_JS = """
+function copyWallet(btn, addr){
+  const orig = btn.textContent;
+  const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = orig; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(addr).then(done).catch(() => { prompt('Copy address:', addr); });
+  } else {
+    prompt('Copy address:', addr);
+  }
+}
+"""
 
 
 def render_active_disruptions(data: dict) -> str:
@@ -255,10 +305,11 @@ def build_index(data: dict) -> str:
   </div>
 
   {render_api_cta("api/latest.json")}
+  {render_crypto_pay("")}
 
   <footer>
     <span>Official FAA National Airspace System (NAS) public status feed.</span>
-    <span><a href="api/latest.json">Live JSON</a> · <a href="privacy.html">About &amp; Privacy</a></span>
+    <span><a href="api/latest.json">Live JSON</a> · <a href="#support">Pay with BTC/SOL/ETH</a> · <a href="privacy.html">About &amp; Privacy</a></span>
   </footer>
 </div>
 <script>
@@ -268,6 +319,7 @@ function filterAirports(q){{
     tr.style.display = (!q || tr.dataset.key.includes(q)) ? '' : 'none';
   }});
 }}
+{COPY_JS}
 </script>
 </body>
 </html>"""
@@ -373,12 +425,14 @@ def build_airport_page(data: dict, hub: dict) -> str:
   <div class="card" style="font-size:13px;line-height:1.9">{other_links}</div>
 
   {render_api_cta("../api/latest.json")}
+  {render_crypto_pay("../")}
 
   <footer>
     <span>Official FAA National Airspace System (NAS) feed · Auto-refreshed every 10 min</span>
-    <span><a href="../index.html">National Delay Board</a> · <a href="../privacy.html">About &amp; Privacy</a></span>
+    <span><a href="../index.html">National Delay Board</a> · <a href="#support">BTC/SOL/ETH</a> · <a href="../privacy.html">About &amp; Privacy</a></span>
   </footer>
 </div>
+<script>{COPY_JS}</script>
 </body>
 </html>"""
 
@@ -425,10 +479,23 @@ def build_privacy_page(data: dict) -> str:
 </html>"""
 
 
+def generate_qr_assets() -> None:
+    qr_dir = DIST / "qr"
+    qr_dir.mkdir(parents=True, exist_ok=True)
+    qrencode_bin = shutil.which("qrencode")
+    for key, _sym, _net, _col, addr in PAY_WALLETS:
+        if addr and qrencode_bin:
+            subprocess.run(
+                [qrencode_bin, "-t", "SVG", "-m", "2", "--svg-path", "-o", str(qr_dir / f"{key}.svg"), addr],
+                check=True,
+            )
+
+
 def main():
     data = collect_faa_status()
     (DIST / "airports").mkdir(parents=True, exist_ok=True)
     (DIST / "api").mkdir(parents=True, exist_ok=True)
+    generate_qr_assets()
 
     (DIST / "api" / "latest.json").write_text(json.dumps(data, indent=2))
     (DIST / "index.html").write_text(build_index(data))
