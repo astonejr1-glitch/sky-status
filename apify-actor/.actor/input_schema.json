@@ -1,0 +1,20 @@
+{
+  "title": "SkyStatus FAA Delays Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "airports": {
+      "title": "Filter Airport IATA Codes (Optional)",
+      "type": "array",
+      "description": "Optional list of 3-letter IATA airport codes (e.g., [\"SFO\", \"JFK\", \"ATL\"]). Leave empty for full national report.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeGaNotices": {
+      "title": "Include General Aviation / VTOL PPR Notices",
+      "type": "boolean",
+      "description": "Include non-commercial GA/VTOL closure NOTAMs.",
+      "default": false
+    }
+  }
+}

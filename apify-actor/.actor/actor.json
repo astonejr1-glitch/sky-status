@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "skystatus-faa-airport-delays-api",
+  "title": "Live US Airport Delays & FAA Ground Stop API",
+  "description": "Clean normalized JSON API wrapping the official FAA National Airspace System (NAS) XML feed: Ground Stops, Ground Delay Programs, Arrival/Departure Delays, and live status across the top 40 US hub airports.",
+  "version": "1.0",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json"
+}
