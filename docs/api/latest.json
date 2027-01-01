@@ -1,24 +1,25 @@
 {
-  "generated_utc": "2027-01-01T16:00:01Z",
-  "faa_update_time": "Fri Jan 1 15:59:43 2027 GMT",
+  "generated_utc": "2027-01-01T16:10:01Z",
+  "faa_update_time": "Fri Jan 1 16:09:22 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 1,
-    "active_ground_delays": 0,
+    "active_ground_stops": 0,
+    "active_ground_delays": 1,
     "active_arr_dep_delays": 0,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
     "disrupted_major_hubs": 1
   },
-  "ground_stops": [
+  "ground_stops": [],
+  "ground_delays": [
     {
       "airport": "LAS",
       "reason": "low ceilings",
-      "end_time": "8:30 am PST",
-      "type": "GROUND_STOP"
+      "avg_delay": "2 hours and 19 minutes",
+      "max_delay": "4 hours and 12 minutes",
+      "type": "GROUND_DELAY"
     }
   ],
-  "ground_delays": [],
   "arrival_departure_delays": [],
   "commercial_closures": [],
   "ga_notices": [
@@ -138,16 +139,17 @@
       "name": "Harry Reid International",
       "city": "Las Vegas",
       "state": "NV",
-      "status": "GROUND STOP",
-      "color": "#ff3b5c",
-      "severity": 4,
-      "headline": "Ground Stop: low ceilings (until 8:30 am PST)",
+      "status": "GROUND DELAY",
+      "color": "#ff8f2b",
+      "severity": 3,
+      "headline": "Ground Delay: avg 2 hours and 19 minutes, max 4 hours and 12 minutes (low ceilings)",
       "events": [
         {
           "airport": "LAS",
           "reason": "low ceilings",
-          "end_time": "8:30 am PST",
-          "type": "GROUND_STOP"
+          "avg_delay": "2 hours and 19 minutes",
+          "max_delay": "4 hours and 12 minutes",
+          "type": "GROUND_DELAY"
         },
         {
           "airport": "LAS",
