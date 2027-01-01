@@ -1,23 +1,16 @@
 {
-  "generated_utc": "2027-01-01T19:40:02Z",
-  "faa_update_time": "Fri Jan 1 19:39:39 2027 GMT",
+  "generated_utc": "2027-01-01T19:50:01Z",
+  "faa_update_time": "Fri Jan 1 19:49:34 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 1,
+    "active_ground_stops": 0,
     "active_ground_delays": 1,
     "active_arr_dep_delays": 2,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 2
+    "disrupted_major_hubs": 1
   },
-  "ground_stops": [
-    {
-      "airport": "SAN",
-      "reason": "thunderstorms",
-      "end_time": "12:30 pm PST",
-      "type": "GROUND_STOP"
-    }
-  ],
+  "ground_stops": [],
   "ground_delays": [
     {
       "airport": "LAS",
@@ -378,18 +371,11 @@
       "name": "San Diego International",
       "city": "San Diego",
       "state": "CA",
-      "status": "GROUND STOP",
-      "color": "#ff3b5c",
-      "severity": 4,
-      "headline": "Ground Stop: thunderstorms (until 12:30 pm PST)",
-      "events": [
-        {
-          "airport": "SAN",
-          "reason": "thunderstorms",
-          "end_time": "12:30 pm PST",
-          "type": "GROUND_STOP"
-        }
-      ]
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
     },
     {
       "iata": "IAD",
