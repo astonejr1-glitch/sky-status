@@ -1,20 +1,26 @@
 {
-  "generated_utc": "2027-01-01T22:00:01Z",
-  "faa_update_time": "Fri Jan 1 21:59:31 2027 GMT",
+  "generated_utc": "2027-01-01T22:10:01Z",
+  "faa_update_time": "Fri Jan 1 22:09:25 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 1,
+    "active_ground_stops": 2,
     "active_ground_delays": 1,
     "active_arr_dep_delays": 1,
-    "commercial_closures": 0,
+    "commercial_closures": 1,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 2
+    "disrupted_major_hubs": 3
   },
   "ground_stops": [
     {
       "airport": "SAN",
       "reason": "thunderstorms",
       "end_time": "2:45 pm PST",
+      "type": "GROUND_STOP"
+    },
+    {
+      "airport": "FLL",
+      "reason": "aircraft emergency",
+      "end_time": "6:15 pm EST",
       "type": "GROUND_STOP"
     }
   ],
@@ -32,13 +38,21 @@
       "airport": "ASE",
       "reason": "WX:Wind",
       "direction": "Departure",
-      "min_delay": "16 minutes",
-      "max_delay": "30 minutes",
+      "min_delay": "31 minutes",
+      "max_delay": "45 minutes",
       "trend": "Increasing",
       "type": "ARRIVAL_DEPARTURE_DELAY"
     }
   ],
-  "commercial_closures": [],
+  "commercial_closures": [
+    {
+      "airport": "FLL",
+      "reason": "!FLL 01/010 FLL AD AP CLSD 2701012158-2701032200",
+      "start": "Jan 01 at 21:58 UTC.",
+      "reopen": "Jan 03 at 22:00 UTC.",
+      "type": "AIRPORT_CLOSURE"
+    }
+  ],
   "ga_notices": [
     {
       "airport": "STT",
@@ -281,11 +295,25 @@
       "name": "Fort Lauderdale-Hollywood International",
       "city": "Fort Lauderdale",
       "state": "FL",
-      "status": "NORMAL",
-      "color": "#4ade80",
-      "severity": 0,
-      "headline": "Normal commercial operations.",
-      "events": []
+      "status": "GROUND STOP",
+      "color": "#ff3b5c",
+      "severity": 4,
+      "headline": "Ground Stop: aircraft emergency (until 6:15 pm EST)",
+      "events": [
+        {
+          "airport": "FLL",
+          "reason": "aircraft emergency",
+          "end_time": "6:15 pm EST",
+          "type": "GROUND_STOP"
+        },
+        {
+          "airport": "FLL",
+          "reason": "!FLL 01/010 FLL AD AP CLSD 2701012158-2701032200",
+          "start": "Jan 01 at 21:58 UTC.",
+          "reopen": "Jan 03 at 22:00 UTC.",
+          "type": "AIRPORT_CLOSURE"
+        }
+      ]
     },
     {
       "iata": "MSP",
