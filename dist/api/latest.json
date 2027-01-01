@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2027-01-01T07:50:01Z",
-  "faa_update_time": "Fri Jan 1 07:49:30 2027 GMT",
+  "generated_utc": "2027-01-01T08:00:01Z",
+  "faa_update_time": "Fri Jan 1 07:59:24 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 0,
     "active_ground_delays": 0,
     "active_arr_dep_delays": 0,
     "commercial_closures": 0,
-    "ga_ppr_notices": 7,
+    "ga_ppr_notices": 6,
     "disrupted_major_hubs": 0
   },
   "ground_stops": [],
@@ -41,13 +41,6 @@
       "reason": "!HNL 11/427 HNL AD AP CLSD TO V-22 VTOL 2611261248-2712291800",
       "start": "Nov 26 at 12:48 UTC.",
       "reopen": "Dec 29 at 18:00 UTC.",
-      "type": "GA_PPR_NOTICE"
-    },
-    {
-      "airport": "SAN",
-      "reason": "!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800",
-      "start": "Oct 01 at 16:33 UTC.",
-      "reopen": "Jan 01 at 08:00 UTC.",
       "type": "GA_PPR_NOTICE"
     },
     {
@@ -351,19 +344,11 @@
       "name": "San Diego International",
       "city": "San Diego",
       "state": "CA",
-      "status": "NORMAL (GA PPR)",
+      "status": "NORMAL",
       "color": "#4ade80",
-      "severity": 1,
+      "severity": 0,
       "headline": "Normal commercial operations.",
-      "events": [
-        {
-          "airport": "SAN",
-          "reason": "!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800",
-          "start": "Oct 01 at 16:33 UTC.",
-          "reopen": "Jan 01 at 08:00 UTC.",
-          "type": "GA_PPR_NOTICE"
-        }
-      ]
+      "events": []
     },
     {
       "iata": "IAD",
