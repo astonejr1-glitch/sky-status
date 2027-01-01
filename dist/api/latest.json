@@ -1,20 +1,26 @@
 {
-  "generated_utc": "2027-01-01T19:20:01Z",
-  "faa_update_time": "Fri Jan 1 19:19:24 2027 GMT",
+  "generated_utc": "2027-01-01T19:30:01Z",
+  "faa_update_time": "Fri Jan 1 19:29:45 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 1,
+    "active_ground_stops": 2,
     "active_ground_delays": 1,
-    "active_arr_dep_delays": 1,
+    "active_arr_dep_delays": 2,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 1
+    "disrupted_major_hubs": 2
   },
   "ground_stops": [
     {
       "airport": "BZN",
       "reason": "low ceilings",
       "end_time": "12:45 pm MST",
+      "type": "GROUND_STOP"
+    },
+    {
+      "airport": "SAN",
+      "reason": "thunderstorms",
+      "end_time": "12:30 pm PST",
       "type": "GROUND_STOP"
     }
   ],
@@ -28,6 +34,15 @@
     }
   ],
   "arrival_departure_delays": [
+    {
+      "airport": "ASE",
+      "reason": "VOL:Compacted Demand",
+      "direction": "Departure",
+      "min_delay": "16 minutes",
+      "max_delay": "30 minutes",
+      "trend": "Increasing",
+      "type": "ARRIVAL_DEPARTURE_DELAY"
+    },
     {
       "airport": "EGE",
       "reason": "VOL:Compacted Demand",
@@ -369,11 +384,18 @@
       "name": "San Diego International",
       "city": "San Diego",
       "state": "CA",
-      "status": "NORMAL",
-      "color": "#4ade80",
-      "severity": 0,
-      "headline": "Normal commercial operations.",
-      "events": []
+      "status": "GROUND STOP",
+      "color": "#ff3b5c",
+      "severity": 4,
+      "headline": "Ground Stop: thunderstorms (until 12:30 pm PST)",
+      "events": [
+        {
+          "airport": "SAN",
+          "reason": "thunderstorms",
+          "end_time": "12:30 pm PST",
+          "type": "GROUND_STOP"
+        }
+      ]
     },
     {
       "iata": "IAD",
