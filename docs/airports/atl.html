@@ -44,6 +44,12 @@ input.search{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var
 .alert-box.stop{border-left-color:var(--red)}
 .faq-q{font-weight:700;color:#f8fafc;margin-top:10px;font-size:14px}
 .faq-a{font-size:13.5px;color:var(--muted);margin-top:3px}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.pay-card{background:#0b1220;border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.pay-qr{width:116px;height:116px;background:#fff;padding:6px;border-radius:8px;display:block}
+.pay-addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#cbd5e1;word-break:break-all;background:#111827;padding:6px 8px;border-radius:6px;border:1px solid var(--border);width:100%}
+.copy-btn{cursor:pointer;background:#172236;color:#e2e8f0;border:1px solid #2b3f5e;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;width:100%}
+.copy-btn:hover{background:#1f304c}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
@@ -54,7 +60,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-
       <div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none">Sky<span>Status</span></a></div>
       <div class="meta"><a href="../index.html">← All 40 Major US Airports &amp; National FAA Board</a></div>
     </div>
-    <div class="meta">FAA Feed: <strong>Fri Jan 1 10:49:17 2027 GMT</strong></div>
+    <div class="meta">FAA Feed: <strong>Fri Jan 1 10:51:59 2027 GMT</strong></div>
   </header>
 
   <h1 style="font-size:1.55rem;margin-bottom:6px">ATL — Hartsfield-Jackson Atlanta International</h1>
@@ -90,11 +96,23 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-
   <div class="card" style="font-size:13px;line-height:1.9"><a href="dfw.html">DFW (Dallas-Fort Worth)</a> · <a href="den.html">DEN (Denver)</a> · <a href="ord.html">ORD (Chicago)</a> · <a href="lax.html">LAX (Los Angeles)</a> · <a href="jfk.html">JFK (New York)</a> · <a href="las.html">LAS (Las Vegas)</a> · <a href="mco.html">MCO (Orlando)</a> · <a href="mia.html">MIA (Miami)</a> · <a href="clt.html">CLT (Charlotte)</a> · <a href="sea.html">SEA (Seattle)</a> · <a href="phx.html">PHX (Phoenix)</a> · <a href="ewr.html">EWR (Newark)</a> · <a href="sfo.html">SFO (San Francisco)</a> · <a href="iah.html">IAH (Houston)</a> · <a href="bos.html">BOS (Boston)</a> · <a href="fll.html">FLL (Fort Lauderdale)</a> · <a href="msp.html">MSP (Minneapolis)</a></div>
 
   <div class="cta-bar"><div><strong>Need real-time FAA airport delay JSON for travel apps, dispatch, or logistics?</strong><div class="meta">Structured Ground Stops, Ground Delay Programs &amp; top-40 US hub status updated every 10 minutes.</div></div><a class="btn" href="../api/latest.json">Open Live JSON Feed →</a></div>
+  <h2 id="support">Support SkyStatus / Commercial API (BTC · SOL · ETH)</h2><div class="card"><div class="meta">Keep live 10-minute FAA NAS telemetry free and ad-light — or fund commercial API usage directly via crypto:</div><div class="pay-grid"><div class="pay-card"><span class="pill" style="background:#f7931a22;color:#f7931a">BTC · Bitcoin Network</span><img class="pay-qr" src="../qr/btc.svg" alt="BTC payment QR code" loading="lazy"><div class="pay-addr">3MhW33tVXkFAar2mDHYKiubtCGTEvndCby</div><button class="copy-btn" type="button" onclick="copyWallet(this,'3MhW33tVXkFAar2mDHYKiubtCGTEvndCby')">Copy BTC Address</button></div><div class="pay-card"><span class="pill" style="background:#14f19522;color:#14f195">SOL · Solana Network</span><img class="pay-qr" src="../qr/sol.svg" alt="SOL payment QR code" loading="lazy"><div class="pay-addr">AMRjNtuGgjHDYY8wALeH3D7kcVgoR2q6QpfCxFotDjpV</div><button class="copy-btn" type="button" onclick="copyWallet(this,'AMRjNtuGgjHDYY8wALeH3D7kcVgoR2q6QpfCxFotDjpV')">Copy SOL Address</button></div><div class="pay-card"><span class="pill" style="background:#627eea22;color:#627eea">ETH · Ethereum Mainnet</span><img class="pay-qr" src="../qr/eth.svg" alt="ETH payment QR code" loading="lazy"><div class="pay-addr">0xCcFcd094FC78D22051B264a17da6d6Ac6796CaC4</div><button class="copy-btn" type="button" onclick="copyWallet(this,'0xCcFcd094FC78D22051B264a17da6d6Ac6796CaC4')">Copy ETH Address</button></div></div></div>
 
   <footer>
     <span>Official FAA National Airspace System (NAS) feed · Auto-refreshed every 10 min</span>
-    <span><a href="../index.html">National Delay Board</a> · <a href="../privacy.html">About &amp; Privacy</a></span>
+    <span><a href="../index.html">National Delay Board</a> · <a href="#support">BTC/SOL/ETH</a> · <a href="../privacy.html">About &amp; Privacy</a></span>
   </footer>
 </div>
+<script>
+function copyWallet(btn, addr){
+  const orig = btn.textContent;
+  const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = orig; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(addr).then(done).catch(() => { prompt('Copy address:', addr); });
+  } else {
+    prompt('Copy address:', addr);
+  }
+}
+</script>
 </body>
 </html>
