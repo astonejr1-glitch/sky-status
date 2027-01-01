@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2027-01-01T11:10:01Z",
-  "faa_update_time": "Fri Jan 1 11:09:59 2027 GMT",
+  "generated_utc": "2027-01-01T11:20:01Z",
+  "faa_update_time": "Fri Jan 1 11:19:54 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 1,
     "active_ground_delays": 0,
     "active_arr_dep_delays": 0,
     "commercial_closures": 0,
-    "ga_ppr_notices": 6,
+    "ga_ppr_notices": 5,
     "disrupted_major_hubs": 1
   },
   "ground_stops": [
@@ -22,13 +22,6 @@
   "arrival_departure_delays": [],
   "commercial_closures": [],
   "ga_notices": [
-    {
-      "airport": "IDA",
-      "reason": "!IDA 01/008 IDA AD AP CLSD EXC 15MIN PPR 118.5 2701010323-2701011400",
-      "start": "Jan 01 at 03:23 UTC.",
-      "reopen": "Jan 01 at 14:00 UTC.",
-      "type": "GA_PPR_NOTICE"
-    },
     {
       "airport": "STT",
       "reason": "!TIST 12/021 STT AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 340-201-0098 2612301000-2701112200",
