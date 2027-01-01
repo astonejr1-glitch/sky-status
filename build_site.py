@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 SkyStatus Static SEO Site Generator.
-Writes a complete Cloudflare Pages / GitHub Pages ready site into ./dist/
-including index.html, 40 programmatic US hub airport delay pages, api/latest.json, sitemap.xml, robots.txt.
+Writes a complete GitHub Pages / Cloudflare Pages ready site into ./dist/
+including index.html, 40 programmatic US hub airport delay pages, privacy.html, api/latest.json, sitemap.xml, robots.txt.
 """
 
 import html
@@ -13,7 +13,10 @@ from core import collect_faa_status
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-SITE_URL = os.environ.get("SKY_SITE_URL", "https://skystatus.pages.dev").rstrip("/")
+SITE_URL = os.environ.get("SKY_SITE_URL", "https://astonejr1-glitch.github.io/sky-status").rstrip("/")
+GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+ADSENSE_CLIENT_ID = os.environ.get("ADSENSE_CLIENT_ID", "").strip()
+APIFY_URL = os.environ.get("SKY_APIFY_URL", "").strip()
 
 BASE_CSS = """
 :root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#4ade80;--warn:#ff8f2b;--red:#ff3b5c}
@@ -31,7 +34,10 @@ header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:2
 .k-label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
 .k-val{font-size:1.95rem;font-weight:800;margin:4px 0}
 .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.04em;white-space:nowrap}
-.ad-slot{border:1px dashed #2b384d;border-radius:8px;padding:14px;text-align:center;color:#55667f;font-size:12px;margin:18px 0}
+.ad-wrap{margin:18px 0;min-height:90px;text-align:center}
+.cta-bar{background:linear-gradient(135deg,#0f1a2d,#132338);border:1px solid #223855;border-radius:10px;padding:14px 16px;margin:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+.btn{display:inline-block;background:var(--accent);color:#04111d;font-weight:700;padding:7px 14px;border-radius:7px;font-size:12.5px}
+.btn:hover{text-decoration:none;opacity:0.92}
 h2{font-size:1.15rem;margin:24px 0 10px;color:#f8fafc}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border)}
@@ -39,8 +45,57 @@ th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.0
 input.search{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;margin-bottom:10px}
 .alert-box{border-left:4px solid var(--warn);background:#171c2b;padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:13.5px}
 .alert-box.stop{border-left-color:var(--red)}
+.faq-q{font-weight:700;color:#f8fafc;margin-top:10px;font-size:14px}
+.faq-a{font-size:13.5px;color:var(--muted);margin-top:3px}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 """
+
+
+def head_extras(title: str, desc: str, canonical: str, ld_json: dict) -> str:
+    parts = [
+        f'<link rel="canonical" href="{html.escape(canonical)}">',
+        f'<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="SkyStatus">',
+        f'<meta property="og:title" content="{html.escape(title)}">',
+        f'<meta property="og:description" content="{html.escape(desc)}">',
+        f'<meta property="og:url" content="{html.escape(canonical)}">',
+        f'<meta name="twitter:card" content="summary">',
+        f'<meta name="twitter:title" content="{html.escape(title)}">',
+        f'<meta name="twitter:description" content="{html.escape(desc)}">',
+    ]
+    if GOOGLE_SITE_VERIFICATION:
+        parts.append(f'<meta name="google-site-verification" content="{html.escape(GOOGLE_SITE_VERIFICATION)}">')
+    if ADSENSE_CLIENT_ID:
+        parts.append(
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={html.escape(ADSENSE_CLIENT_ID)}" crossorigin="anonymous"></script>'
+        )
+    parts.append(f'<script type="application/ld+json">{json.dumps(ld_json, separators=(",", ":"))}</script>')
+    return "\n".join(parts)
+
+
+def render_ad_unit(slot_name: str) -> str:
+    if not ADSENSE_CLIENT_ID:
+        return ""
+    return (
+        f'<div class="ad-wrap" data-slot="{html.escape(slot_name)}">'
+        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{html.escape(ADSENSE_CLIENT_ID)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+        f'<script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>'
+        f'</div>'
+    )
+
+
+def render_api_cta(rel_api_path: str) -> str:
+    if APIFY_URL:
+        btn = f'<a class="btn" href="{html.escape(APIFY_URL)}" rel="noopener" target="_blank">Use Hosted Apify API →</a>'
+    else:
+        btn = f'<a class="btn" href="{html.escape(rel_api_path)}">Open Live JSON Feed →</a>'
+    return (
+        '<div class="cta-bar">'
+        '<div><strong>Need real-time FAA airport delay JSON for travel apps, dispatch, or logistics?</strong>'
+        '<div class="meta">Structured Ground Stops, Ground Delay Programs &amp; top-40 US hub status updated every 10 minutes.</div></div>'
+        f'{btn}'
+        '</div>'
+    )
 
 
 def render_active_disruptions(data: dict) -> str:
@@ -76,6 +131,45 @@ def build_index(data: dict) -> str:
     s = data["summary"]
     sorted_hubs = sorted(data["major_hubs"], key=lambda h: (-h["severity"], h["iata"]))
 
+    title = "Live US Airport Delays & FAA Ground Stops Right Now — SkyStatus"
+    desc = (
+        f'Live official FAA National Airspace System airport delay tracker: {s["active_ground_stops"]} ground stops, '
+        f'{s["active_ground_delays"]} ground delay programs, and live status for 40 major US hub airports updated every 10 minutes.'
+    )
+    canonical = f"{SITE_URL}/"
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "SkyStatus",
+                "url": canonical,
+                "description": desc,
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Are there any FAA airport ground stops right now?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": f'There are currently {s["active_ground_stops"]} active FAA Ground Stops and {s["active_ground_delays"]} Ground Delay Programs affecting {s["disrupted_major_hubs"]} of the top 40 US hub airports.',
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How often is SkyStatus airport delay data updated?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "SkyStatus refreshes directly from the official FAA National Airspace System (NAS) XML feed every 10 minutes.",
+                        },
+                    },
+                ],
+            },
+        ],
+    }
+
     rows = []
     for h in sorted_hubs:
         search_key = f'{h["iata"]} {h["city"]} {h["state"]} {h["name"]}'.lower()
@@ -98,8 +192,9 @@ def build_index(data: dict) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live US Airport Delays &amp; FAA Ground Stops Right Now — SkyStatus</title>
-<meta name="description" content="Live official FAA National Airspace System airport delay tracker: {s["active_ground_stops"]} ground stops, {s["active_ground_delays"]} ground delay programs, and live status for 40 major US airports.">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+{head_extras(title, desc, canonical, ld)}
 <style>{BASE_CSS}</style>
 </head>
 <body>
@@ -135,7 +230,7 @@ def build_index(data: dict) -> str:
     </div>
   </div>
 
-  <div class="ad-slot">Display Ad Slot — Top National Board Leaderboard</div>
+  {render_ad_unit("top-national-leaderboard")}
 
   <h2>Active FAA Commercial Flight Disruptions</h2>
   <div class="card">{render_active_disruptions(data)}</div>
@@ -159,9 +254,11 @@ def build_index(data: dict) -> str:
     </table>
   </div>
 
+  {render_api_cta("api/latest.json")}
+
   <footer>
     <span>Official FAA National Airspace System (NAS) public status feed.</span>
-    <span>Auto-generated static build · <a href="api/latest.json">Download Live JSON</a></span>
+    <span><a href="api/latest.json">Live JSON</a> · <a href="privacy.html">About &amp; Privacy</a></span>
   </footer>
 </div>
 <script>
@@ -197,13 +294,40 @@ def build_airport_page(data: dict, hub: dict) -> str:
         for h in data["major_hubs"][:18] if h["iata"] != hub["iata"]
     )
 
+    title = f'{hub["iata"]} Flight Delays & FAA Status Right Now — {hub["name"]} | SkyStatus'
+    desc = f'Is {hub["iata"]} ({hub["city"]}, {hub["state"]}) delayed right now? Live FAA status: {hub["status"]}. {hub["headline"]}'
+    canonical = f'{SITE_URL}/airports/{hub["iata"].lower()}.html'
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f'Is {hub["iata"]} ({hub["name"]}) experiencing flight delays right now?',
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f'Current official FAA status for {hub["iata"]} ({hub["city"]}, {hub["state"]}) is "{hub["status"]}": {hub["headline"]}',
+                },
+            },
+            {
+                "@type": "Question",
+                "name": f'Is there a Ground Stop at {hub["iata"]} right now?',
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f'{"Yes, an active FAA Ground Stop is reported for " + hub["iata"] + "." if any(e["type"] == "GROUND_STOP" for e in hub["events"]) else "No active FAA Ground Stop is currently reported for " + hub["iata"] + "."}',
+                },
+            },
+        ],
+    }
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{hub["iata"]} Flight Delays &amp; FAA Status Right Now — {html.escape(hub["name"])} | SkyStatus</title>
-<meta name="description" content="Is {hub["iata"]} ({html.escape(hub["city"])}, {hub["state"]}) delayed right now? Live FAA status: {html.escape(hub["status"])}. {html.escape(hub["headline"])}">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+{head_extras(title, desc, canonical, ld)}
 <style>{BASE_CSS}</style>
 </head>
 <body>
@@ -232,17 +356,69 @@ def build_airport_page(data: dict, hub: dict) -> str:
     </div>
   </div>
 
-  <div class="ad-slot">Display Ad Slot — Airport Delay Unit</div>
+  {render_ad_unit("airport-delay-unit")}
 
   <h2>Active FAA Advisories &amp; Delays for {hub["iata"]}</h2>
   <div class="card">{"".join(ev_html)}</div>
 
+  <h2>{hub["iata"]} Live Delay FAQ</h2>
+  <div class="card">
+    <div class="faq-q">Is {hub["iata"]} delayed right now?</div>
+    <div class="faq-a">Live FAA status for {html.escape(hub["name"])} ({hub["iata"]}) is <strong>{html.escape(hub["status"])}</strong> — {html.escape(hub["headline"])}.</div>
+    <div class="faq-q">What causes FAA Ground Stops &amp; Ground Delay Programs?</div>
+    <div class="faq-a">FAA Air Traffic Control issues Ground Stops (temporary departure holds) and Ground Delay Programs (average arrival spacing) during severe thunderstorms, low ceilings, high wind, runway maintenance, or peak airspace volume.</div>
+  </div>
+
   <h2>Check Other Major US Airports</h2>
   <div class="card" style="font-size:13px;line-height:1.9">{other_links}</div>
 
+  {render_api_cta("../api/latest.json")}
+
   <footer>
-    <span>Official FAA National Airspace System (NAS) feed · Auto-refreshed</span>
-    <span><a href="../index.html">Back to National Delay Board</a></span>
+    <span>Official FAA National Airspace System (NAS) feed · Auto-refreshed every 10 min</span>
+    <span><a href="../index.html">National Delay Board</a> · <a href="../privacy.html">About &amp; Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>"""
+
+
+def build_privacy_page(data: dict) -> str:
+    title = "About & Privacy Policy — SkyStatus"
+    desc = "About SkyStatus live official FAA airport delay board, public-domain data attribution, and privacy policy."
+    canonical = f"{SITE_URL}/privacy.html"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical}
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+{head_extras(title, desc, canonical, ld)}
+<style>{BASE_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">Sky<span>Status</span></a></div>
+      <div class="meta"><a href="index.html">← Back to National Airport Delay Board</a></div>
+    </div>
+    <div class="meta">Updated: <strong>{html.escape(data["generated_utc"])}</strong></div>
+  </header>
+
+  <h1 style="font-size:1.5rem;margin-bottom:14px">About SkyStatus &amp; Privacy Policy</h1>
+  <div class="card" style="font-size:14px;color:var(--muted)">
+    <p style="margin-bottom:12px"><strong>About:</strong> SkyStatus automatically ingests the public-domain U.S. Federal Aviation Administration National Airspace System (FAA NAS) status feed every 10 minutes to display active Ground Stops, Ground Delay Programs, Arrival/Departure delays, and hub airport conditions across the top 40 U.S. commercial airports.</p>
+    <p style="margin-bottom:12px"><strong>No Personal Data Collected:</strong> SkyStatus is a static informational web site. We do not require accounts, do not track individual flights or itineraries, and do not collect or sell personal information.</p>
+    <p style="margin-bottom:12px"><strong>Third-Party Advertising &amp; Hosting:</strong> Static pages are served via GitHub Pages. When third-party advertising networks (such as Google AdSense) are enabled, those partners may use cookies to serve relevant ads; visitors can manage ad personalization via Google Ad Settings.</p>
+    <p><strong>Disclaimer:</strong> Flight status data is provided for informational purposes. Always confirm boarding times and gate updates directly with your airline.</p>
+  </div>
+
+  <footer>
+    <span>Official FAA NAS public-domain telemetry</span>
+    <span><a href="index.html">Back to National Delay Board</a></span>
   </footer>
 </div>
 </body>
@@ -256,8 +432,9 @@ def main():
 
     (DIST / "api" / "latest.json").write_text(json.dumps(data, indent=2))
     (DIST / "index.html").write_text(build_index(data))
+    (DIST / "privacy.html").write_text(build_privacy_page(data))
 
-    urls = [f"{SITE_URL}/"]
+    urls = [f"{SITE_URL}/", f"{SITE_URL}/privacy.html"]
     for hub in data["major_hubs"]:
         p = DIST / "airports" / f"{hub['iata'].lower()}.html"
         p.write_text(build_airport_page(data, hub))
@@ -270,7 +447,7 @@ def main():
     (DIST / "sitemap.xml").write_text(sitemap)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 
-    print(f"Built SkyStatus static site in {DIST}: index.html + {len(data['major_hubs'])} airport pages + api/latest.json")
+    print(f"Built SkyStatus static site in {DIST}: index.html + {len(data['major_hubs'])} airport pages + privacy.html + api/latest.json")
 
 
 if __name__ == "__main__":
