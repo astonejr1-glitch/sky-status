@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2027-01-01T23:20:01Z",
-  "faa_update_time": "Fri Jan 1 23:19:11 2027 GMT",
+  "generated_utc": "2027-01-01T23:30:02Z",
+  "faa_update_time": "Fri Jan 1 23:29:37 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 1,
+    "active_ground_stops": 2,
     "active_ground_delays": 2,
     "active_arr_dep_delays": 1,
     "commercial_closures": 1,
@@ -11,6 +11,12 @@
     "disrupted_major_hubs": 3
   },
   "ground_stops": [
+    {
+      "airport": "BZN",
+      "reason": "low visibility",
+      "end_time": "5:30 pm MST",
+      "type": "GROUND_STOP"
+    },
     {
       "airport": "SAN",
       "reason": "thunderstorms",
