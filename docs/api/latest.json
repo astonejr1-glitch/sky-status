@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2027-01-01T23:00:01Z",
-  "faa_update_time": "Fri Jan 1 22:59:16 2027 GMT",
+  "generated_utc": "2027-01-01T23:10:01Z",
+  "faa_update_time": "Fri Jan 1 23:09:41 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 1,
@@ -12,9 +12,9 @@
   },
   "ground_stops": [
     {
-      "airport": "FLL",
-      "reason": "aircraft emergency",
-      "end_time": "6:15 pm EST",
+      "airport": "SAN",
+      "reason": "thunderstorms",
+      "end_time": "4:15 pm PST",
       "type": "GROUND_STOP"
     }
   ],
@@ -296,17 +296,11 @@
       "name": "Fort Lauderdale-Hollywood International",
       "city": "Fort Lauderdale",
       "state": "FL",
-      "status": "GROUND STOP",
+      "status": "CLOSED",
       "color": "#ff3b5c",
       "severity": 4,
-      "headline": "Ground Stop: aircraft emergency (until 6:15 pm EST)",
+      "headline": "Closure: !FLL 01/010 FLL AD AP CLSD 2701012158-2701032200",
       "events": [
-        {
-          "airport": "FLL",
-          "reason": "aircraft emergency",
-          "end_time": "6:15 pm EST",
-          "type": "GROUND_STOP"
-        },
         {
           "airport": "FLL",
           "reason": "!FLL 01/010 FLL AD AP CLSD 2701012158-2701032200",
@@ -398,11 +392,17 @@
       "name": "San Diego International",
       "city": "San Diego",
       "state": "CA",
-      "status": "GROUND DELAY",
-      "color": "#ff8f2b",
-      "severity": 3,
-      "headline": "Ground Delay: avg 1 hour and 39 minutes, max 4 hours and 3 minutes (thunderstorms)",
+      "status": "GROUND STOP",
+      "color": "#ff3b5c",
+      "severity": 4,
+      "headline": "Ground Stop: thunderstorms (until 4:15 pm PST)",
       "events": [
+        {
+          "airport": "SAN",
+          "reason": "thunderstorms",
+          "end_time": "4:15 pm PST",
+          "type": "GROUND_STOP"
+        },
         {
           "airport": "SAN",
           "reason": "thunderstorms",
