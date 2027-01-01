@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2027-01-01T23:40:01Z",
-  "faa_update_time": "Fri Jan 1 23:39:41 2027 GMT",
+  "generated_utc": "2027-01-01T23:50:01Z",
+  "faa_update_time": "Fri Jan 1 23:49:37 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 3,
     "active_ground_delays": 2,
     "active_arr_dep_delays": 1,
-    "commercial_closures": 1,
+    "commercial_closures": 0,
     "ga_ppr_notices": 5,
     "disrupted_major_hubs": 3
   },
@@ -57,15 +57,7 @@
       "type": "ARRIVAL_DEPARTURE_DELAY"
     }
   ],
-  "commercial_closures": [
-    {
-      "airport": "FLL",
-      "reason": "!FLL 01/010 FLL AD AP CLSD 2701012158-2701032200",
-      "start": "Jan 01 at 21:58 UTC.",
-      "reopen": "Jan 03 at 22:00 UTC.",
-      "type": "AIRPORT_CLOSURE"
-    }
-  ],
+  "commercial_closures": [],
   "ga_notices": [
     {
       "airport": "STT",
@@ -318,13 +310,6 @@
           "reason": "other",
           "end_time": "8:30 pm EST",
           "type": "GROUND_STOP"
-        },
-        {
-          "airport": "FLL",
-          "reason": "!FLL 01/010 FLL AD AP CLSD 2701012158-2701032200",
-          "start": "Jan 01 at 21:58 UTC.",
-          "reopen": "Jan 03 at 22:00 UTC.",
-          "type": "AIRPORT_CLOSURE"
         }
       ]
     },
