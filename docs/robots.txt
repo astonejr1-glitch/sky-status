@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://astonejr1-glitch.github.io/sky-status/sitemap.xml

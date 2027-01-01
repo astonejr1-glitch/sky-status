@@ -1,0 +1,549 @@
+{
+  "generated_utc": "2027-01-01T06:53:00Z",
+  "faa_update_time": "Fri Jan 1 06:52:48 2027 GMT",
+  "source": "FAA National Airspace System (NAS) Status",
+  "summary": {
+    "active_ground_stops": 0,
+    "active_ground_delays": 0,
+    "active_arr_dep_delays": 0,
+    "commercial_closures": 0,
+    "ga_ppr_notices": 7,
+    "disrupted_major_hubs": 0
+  },
+  "ground_stops": [],
+  "ground_delays": [],
+  "arrival_departure_delays": [],
+  "commercial_closures": [],
+  "ga_notices": [
+    {
+      "airport": "IDA",
+      "reason": "!IDA 01/008 IDA AD AP CLSD EXC 15MIN PPR 118.5 2701010323-2701011400",
+      "start": "Jan 01 at 03:23 UTC.",
+      "reopen": "Jan 01 at 14:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    },
+    {
+      "airport": "STT",
+      "reason": "!TIST 12/021 STT AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 340-201-0098 2612301000-2701112200",
+      "start": "Dec 30 at 10:00 UTC.",
+      "reopen": "Jan 11 at 22:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    },
+    {
+      "airport": "LAX",
+      "reason": "!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600",
+      "start": "May 27 at 18:26 UTC.",
+      "reopen": "May 28 at 16:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    },
+    {
+      "airport": "HNL",
+      "reason": "!HNL 11/427 HNL AD AP CLSD TO V-22 VTOL 2611261248-2712291800",
+      "start": "Nov 26 at 12:48 UTC.",
+      "reopen": "Dec 29 at 18:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    },
+    {
+      "airport": "SAN",
+      "reason": "!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800",
+      "start": "Oct 01 at 16:33 UTC.",
+      "reopen": "Jan 01 at 08:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    },
+    {
+      "airport": "LAS",
+      "reason": "!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300",
+      "start": "Oct 28 at 19:26 UTC.",
+      "reopen": "Jan 27 at 23:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    },
+    {
+      "airport": "HNL",
+      "reason": "!HNL 11/428 HNL AD AP CLSD TO F-35 VTOL 2611261248-2712291800",
+      "start": "Nov 26 at 12:48 UTC.",
+      "reopen": "Dec 29 at 18:00 UTC.",
+      "type": "GA_PPR_NOTICE"
+    }
+  ],
+  "major_hubs": [
+    {
+      "iata": "ATL",
+      "name": "Hartsfield-Jackson Atlanta International",
+      "city": "Atlanta",
+      "state": "GA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "DFW",
+      "name": "Dallas/Fort Worth International",
+      "city": "Dallas-Fort Worth",
+      "state": "TX",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "DEN",
+      "name": "Denver International",
+      "city": "Denver",
+      "state": "CO",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "ORD",
+      "name": "Chicago O'Hare International",
+      "city": "Chicago",
+      "state": "IL",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "LAX",
+      "name": "Los Angeles International",
+      "city": "Los Angeles",
+      "state": "CA",
+      "status": "NORMAL (GA PPR)",
+      "color": "#4ade80",
+      "severity": 1,
+      "headline": "Normal commercial operations.",
+      "events": [
+        {
+          "airport": "LAX",
+          "reason": "!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600",
+          "start": "May 27 at 18:26 UTC.",
+          "reopen": "May 28 at 16:00 UTC.",
+          "type": "GA_PPR_NOTICE"
+        }
+      ]
+    },
+    {
+      "iata": "JFK",
+      "name": "John F. Kennedy International",
+      "city": "New York",
+      "state": "NY",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "LAS",
+      "name": "Harry Reid International",
+      "city": "Las Vegas",
+      "state": "NV",
+      "status": "NORMAL (GA PPR)",
+      "color": "#4ade80",
+      "severity": 1,
+      "headline": "Normal commercial operations.",
+      "events": [
+        {
+          "airport": "LAS",
+          "reason": "!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300",
+          "start": "Oct 28 at 19:26 UTC.",
+          "reopen": "Jan 27 at 23:00 UTC.",
+          "type": "GA_PPR_NOTICE"
+        }
+      ]
+    },
+    {
+      "iata": "MCO",
+      "name": "Orlando International",
+      "city": "Orlando",
+      "state": "FL",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "MIA",
+      "name": "Miami International",
+      "city": "Miami",
+      "state": "FL",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "CLT",
+      "name": "Charlotte Douglas International",
+      "city": "Charlotte",
+      "state": "NC",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "SEA",
+      "name": "Seattle-Tacoma International",
+      "city": "Seattle",
+      "state": "WA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "PHX",
+      "name": "Phoenix Sky Harbor International",
+      "city": "Phoenix",
+      "state": "AZ",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "EWR",
+      "name": "Newark Liberty International",
+      "city": "Newark",
+      "state": "NJ",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "SFO",
+      "name": "San Francisco International",
+      "city": "San Francisco",
+      "state": "CA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "IAH",
+      "name": "George Bush Intercontinental",
+      "city": "Houston",
+      "state": "TX",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "BOS",
+      "name": "Boston Logan International",
+      "city": "Boston",
+      "state": "MA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "FLL",
+      "name": "Fort Lauderdale-Hollywood International",
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "MSP",
+      "name": "Minneapolis-Saint Paul International",
+      "city": "Minneapolis",
+      "state": "MN",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "LGA",
+      "name": "LaGuardia Airport",
+      "city": "New York",
+      "state": "NY",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "DTW",
+      "name": "Detroit Metropolitan Wayne County",
+      "city": "Detroit",
+      "state": "MI",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "PHL",
+      "name": "Philadelphia International",
+      "city": "Philadelphia",
+      "state": "PA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "SLC",
+      "name": "Salt Lake City International",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "BWI",
+      "name": "Baltimore/Washington International",
+      "city": "Baltimore",
+      "state": "MD",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "DCA",
+      "name": "Ronald Reagan Washington National",
+      "city": "Washington",
+      "state": "DC",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "SAN",
+      "name": "San Diego International",
+      "city": "San Diego",
+      "state": "CA",
+      "status": "NORMAL (GA PPR)",
+      "color": "#4ade80",
+      "severity": 1,
+      "headline": "Normal commercial operations.",
+      "events": [
+        {
+          "airport": "SAN",
+          "reason": "!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800",
+          "start": "Oct 01 at 16:33 UTC.",
+          "reopen": "Jan 01 at 08:00 UTC.",
+          "type": "GA_PPR_NOTICE"
+        }
+      ]
+    },
+    {
+      "iata": "IAD",
+      "name": "Washington Dulles International",
+      "city": "Dulles",
+      "state": "VA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "TPA",
+      "name": "Tampa International",
+      "city": "Tampa",
+      "state": "FL",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "BNA",
+      "name": "Nashville International",
+      "city": "Nashville",
+      "state": "TN",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "AUS",
+      "name": "Austin-Bergstrom International",
+      "city": "Austin",
+      "state": "TX",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "MDW",
+      "name": "Chicago Midway International",
+      "city": "Chicago",
+      "state": "IL",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "HNL",
+      "name": "Daniel K. Inouye International",
+      "city": "Honolulu",
+      "state": "HI",
+      "status": "NORMAL (GA PPR)",
+      "color": "#4ade80",
+      "severity": 1,
+      "headline": "Normal commercial operations.",
+      "events": [
+        {
+          "airport": "HNL",
+          "reason": "!HNL 11/427 HNL AD AP CLSD TO V-22 VTOL 2611261248-2712291800",
+          "start": "Nov 26 at 12:48 UTC.",
+          "reopen": "Dec 29 at 18:00 UTC.",
+          "type": "GA_PPR_NOTICE"
+        },
+        {
+          "airport": "HNL",
+          "reason": "!HNL 11/428 HNL AD AP CLSD TO F-35 VTOL 2611261248-2712291800",
+          "start": "Nov 26 at 12:48 UTC.",
+          "reopen": "Dec 29 at 18:00 UTC.",
+          "type": "GA_PPR_NOTICE"
+        }
+      ]
+    },
+    {
+      "iata": "DAL",
+      "name": "Dallas Love Field",
+      "city": "Dallas",
+      "state": "TX",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "PDX",
+      "name": "Portland International",
+      "city": "Portland",
+      "state": "OR",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "STL",
+      "name": "St. Louis Lambert International",
+      "city": "St. Louis",
+      "state": "MO",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "RDU",
+      "name": "Raleigh-Durham International",
+      "city": "Raleigh",
+      "state": "NC",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "HOU",
+      "name": "William P. Hobby Airport",
+      "city": "Houston",
+      "state": "TX",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "SMF",
+      "name": "Sacramento International",
+      "city": "Sacramento",
+      "state": "CA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "SJC",
+      "name": "San Jose Mineta International",
+      "city": "San Jose",
+      "state": "CA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "OAK",
+      "name": "San Francisco Bay Oakland International",
+      "city": "Oakland",
+      "state": "CA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    },
+    {
+      "iata": "PIT",
+      "name": "Pittsburgh International",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
+    }
+  ]
+}

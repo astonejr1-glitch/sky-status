@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live US Airport Delays &amp; FAA Ground Stops Right Now — SkyStatus</title>
+<meta name="description" content="Live official FAA National Airspace System airport delay tracker: 0 ground stops, 0 ground delay programs, and live status for 40 major US airports.">
+<style>
+:root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#4ade80;--warn:#ff8f2b;--red:#ff3b5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;padding:18px 14px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto}
+header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.brand{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em}
+.brand span{color:var(--accent)}
+.meta{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px}
+.k-label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
+.k-val{font-size:1.95rem;font-weight:800;margin:4px 0}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.04em;white-space:nowrap}
+.ad-slot{border:1px dashed #2b384d;border-radius:8px;padding:14px;text-align:center;color:#55667f;font-size:12px;margin:18px 0}
+h2{font-size:1.15rem;margin:24px 0 10px;color:#f8fafc}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.06em}
+input.search{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;margin-bottom:10px}
+.alert-box{border-left:4px solid var(--warn);background:#171c2b;padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:13.5px}
+.alert-box.stop{border-left-color:var(--red)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Sky<span>Status</span></div>
+      <div class="meta">Live Official FAA Airport Delays, Ground Stops &amp; NAS Board</div>
+    </div>
+    <div class="meta">FAA Feed: <strong>Fri Jan 1 06:52:48 2027 GMT</strong> · <a href="api/latest.json">JSON API</a></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="k-label">Ground Stops</div>
+      <div class="k-val" style="color:#4ade80">0</div>
+      <div class="meta">Immediate departure holds</div>
+    </div>
+    <div class="card">
+      <div class="k-label">Ground Delay Programs</div>
+      <div class="k-val" style="color:#4ade80">0</div>
+      <div class="meta">Weather / volume spacing</div>
+    </div>
+    <div class="card">
+      <div class="k-label">Arr / Dep Delays</div>
+      <div class="k-val" style="color:#4ade80">0</div>
+      <div class="meta">Active airport queues</div>
+    </div>
+    <div class="card">
+      <div class="k-label">Disrupted Major Hubs</div>
+      <div class="k-val">0 / 40</div>
+      <div class="meta">Top US commercial airports</div>
+    </div>
+  </div>
+
+  <div class="ad-slot">Display Ad Slot — Top National Board Leaderboard</div>
+
+  <h2>Active FAA Commercial Flight Disruptions</h2>
+  <div class="card"><div class="meta" style="color:#4ade80">All US National Airspace commercial airports are currently operating with zero active FAA Ground Stops or Ground Delay Programs.</div></div>
+
+  <h2>Top 40 US Hub Airports — Live Status Board</h2>
+  <div class="card">
+    <input class="search" type="search" placeholder="Search airport code or city (e.g., SFO, JFK, Atlanta, Chicago)..." oninput="filterAirports(this.value)">
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Code</th><th>Airport / City</th><th>Status</th><th>Current FAA Details</th></tr></thead>
+        <tbody id="apBody"><tr data-key="hnl honolulu hi daniel k. inouye international"><td><a href="airports/hnl.html"><strong>HNL</strong></a></td><td><a href="airports/hnl.html">Honolulu, HI</a><div class="meta">Daniel K. Inouye International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL (GA PPR)</span></td><td>Normal commercial operations.</td></tr><tr data-key="las las vegas nv harry reid international"><td><a href="airports/las.html"><strong>LAS</strong></a></td><td><a href="airports/las.html">Las Vegas, NV</a><div class="meta">Harry Reid International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL (GA PPR)</span></td><td>Normal commercial operations.</td></tr><tr data-key="lax los angeles ca los angeles international"><td><a href="airports/lax.html"><strong>LAX</strong></a></td><td><a href="airports/lax.html">Los Angeles, CA</a><div class="meta">Los Angeles International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL (GA PPR)</span></td><td>Normal commercial operations.</td></tr><tr data-key="san san diego ca san diego international"><td><a href="airports/san.html"><strong>SAN</strong></a></td><td><a href="airports/san.html">San Diego, CA</a><div class="meta">San Diego International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL (GA PPR)</span></td><td>Normal commercial operations.</td></tr><tr data-key="atl atlanta ga hartsfield-jackson atlanta international"><td><a href="airports/atl.html"><strong>ATL</strong></a></td><td><a href="airports/atl.html">Atlanta, GA</a><div class="meta">Hartsfield-Jackson Atlanta International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="aus austin tx austin-bergstrom international"><td><a href="airports/aus.html"><strong>AUS</strong></a></td><td><a href="airports/aus.html">Austin, TX</a><div class="meta">Austin-Bergstrom International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="bna nashville tn nashville international"><td><a href="airports/bna.html"><strong>BNA</strong></a></td><td><a href="airports/bna.html">Nashville, TN</a><div class="meta">Nashville International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="bos boston ma boston logan international"><td><a href="airports/bos.html"><strong>BOS</strong></a></td><td><a href="airports/bos.html">Boston, MA</a><div class="meta">Boston Logan International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="bwi baltimore md baltimore/washington international"><td><a href="airports/bwi.html"><strong>BWI</strong></a></td><td><a href="airports/bwi.html">Baltimore, MD</a><div class="meta">Baltimore/Washington International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="clt charlotte nc charlotte douglas international"><td><a href="airports/clt.html"><strong>CLT</strong></a></td><td><a href="airports/clt.html">Charlotte, NC</a><div class="meta">Charlotte Douglas International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="dal dallas tx dallas love field"><td><a href="airports/dal.html"><strong>DAL</strong></a></td><td><a href="airports/dal.html">Dallas, TX</a><div class="meta">Dallas Love Field</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="dca washington dc ronald reagan washington national"><td><a href="airports/dca.html"><strong>DCA</strong></a></td><td><a href="airports/dca.html">Washington, DC</a><div class="meta">Ronald Reagan Washington National</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="den denver co denver international"><td><a href="airports/den.html"><strong>DEN</strong></a></td><td><a href="airports/den.html">Denver, CO</a><div class="meta">Denver International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="dfw dallas-fort worth tx dallas/fort worth international"><td><a href="airports/dfw.html"><strong>DFW</strong></a></td><td><a href="airports/dfw.html">Dallas-Fort Worth, TX</a><div class="meta">Dallas/Fort Worth International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="dtw detroit mi detroit metropolitan wayne county"><td><a href="airports/dtw.html"><strong>DTW</strong></a></td><td><a href="airports/dtw.html">Detroit, MI</a><div class="meta">Detroit Metropolitan Wayne County</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="ewr newark nj newark liberty international"><td><a href="airports/ewr.html"><strong>EWR</strong></a></td><td><a href="airports/ewr.html">Newark, NJ</a><div class="meta">Newark Liberty International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="fll fort lauderdale fl fort lauderdale-hollywood international"><td><a href="airports/fll.html"><strong>FLL</strong></a></td><td><a href="airports/fll.html">Fort Lauderdale, FL</a><div class="meta">Fort Lauderdale-Hollywood International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="hou houston tx william p. hobby airport"><td><a href="airports/hou.html"><strong>HOU</strong></a></td><td><a href="airports/hou.html">Houston, TX</a><div class="meta">William P. Hobby Airport</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="iad dulles va washington dulles international"><td><a href="airports/iad.html"><strong>IAD</strong></a></td><td><a href="airports/iad.html">Dulles, VA</a><div class="meta">Washington Dulles International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="iah houston tx george bush intercontinental"><td><a href="airports/iah.html"><strong>IAH</strong></a></td><td><a href="airports/iah.html">Houston, TX</a><div class="meta">George Bush Intercontinental</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="jfk new york ny john f. kennedy international"><td><a href="airports/jfk.html"><strong>JFK</strong></a></td><td><a href="airports/jfk.html">New York, NY</a><div class="meta">John F. Kennedy International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="lga new york ny laguardia airport"><td><a href="airports/lga.html"><strong>LGA</strong></a></td><td><a href="airports/lga.html">New York, NY</a><div class="meta">LaGuardia Airport</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="mco orlando fl orlando international"><td><a href="airports/mco.html"><strong>MCO</strong></a></td><td><a href="airports/mco.html">Orlando, FL</a><div class="meta">Orlando International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="mdw chicago il chicago midway international"><td><a href="airports/mdw.html"><strong>MDW</strong></a></td><td><a href="airports/mdw.html">Chicago, IL</a><div class="meta">Chicago Midway International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="mia miami fl miami international"><td><a href="airports/mia.html"><strong>MIA</strong></a></td><td><a href="airports/mia.html">Miami, FL</a><div class="meta">Miami International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="msp minneapolis mn minneapolis-saint paul international"><td><a href="airports/msp.html"><strong>MSP</strong></a></td><td><a href="airports/msp.html">Minneapolis, MN</a><div class="meta">Minneapolis-Saint Paul International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="oak oakland ca san francisco bay oakland international"><td><a href="airports/oak.html"><strong>OAK</strong></a></td><td><a href="airports/oak.html">Oakland, CA</a><div class="meta">San Francisco Bay Oakland International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="ord chicago il chicago o&#x27;hare international"><td><a href="airports/ord.html"><strong>ORD</strong></a></td><td><a href="airports/ord.html">Chicago, IL</a><div class="meta">Chicago O&#x27;Hare International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="pdx portland or portland international"><td><a href="airports/pdx.html"><strong>PDX</strong></a></td><td><a href="airports/pdx.html">Portland, OR</a><div class="meta">Portland International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="phl philadelphia pa philadelphia international"><td><a href="airports/phl.html"><strong>PHL</strong></a></td><td><a href="airports/phl.html">Philadelphia, PA</a><div class="meta">Philadelphia International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="phx phoenix az phoenix sky harbor international"><td><a href="airports/phx.html"><strong>PHX</strong></a></td><td><a href="airports/phx.html">Phoenix, AZ</a><div class="meta">Phoenix Sky Harbor International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="pit pittsburgh pa pittsburgh international"><td><a href="airports/pit.html"><strong>PIT</strong></a></td><td><a href="airports/pit.html">Pittsburgh, PA</a><div class="meta">Pittsburgh International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="rdu raleigh nc raleigh-durham international"><td><a href="airports/rdu.html"><strong>RDU</strong></a></td><td><a href="airports/rdu.html">Raleigh, NC</a><div class="meta">Raleigh-Durham International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="sea seattle wa seattle-tacoma international"><td><a href="airports/sea.html"><strong>SEA</strong></a></td><td><a href="airports/sea.html">Seattle, WA</a><div class="meta">Seattle-Tacoma International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="sfo san francisco ca san francisco international"><td><a href="airports/sfo.html"><strong>SFO</strong></a></td><td><a href="airports/sfo.html">San Francisco, CA</a><div class="meta">San Francisco International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="sjc san jose ca san jose mineta international"><td><a href="airports/sjc.html"><strong>SJC</strong></a></td><td><a href="airports/sjc.html">San Jose, CA</a><div class="meta">San Jose Mineta International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="slc salt lake city ut salt lake city international"><td><a href="airports/slc.html"><strong>SLC</strong></a></td><td><a href="airports/slc.html">Salt Lake City, UT</a><div class="meta">Salt Lake City International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="smf sacramento ca sacramento international"><td><a href="airports/smf.html"><strong>SMF</strong></a></td><td><a href="airports/smf.html">Sacramento, CA</a><div class="meta">Sacramento International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="stl st. louis mo st. louis lambert international"><td><a href="airports/stl.html"><strong>STL</strong></a></td><td><a href="airports/stl.html">St. Louis, MO</a><div class="meta">St. Louis Lambert International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr><tr data-key="tpa tampa fl tampa international"><td><a href="airports/tpa.html"><strong>TPA</strong></a></td><td><a href="airports/tpa.html">Tampa, FL</a><div class="meta">Tampa International</div></td><td><span class="pill" style="background:#4ade8022;color:#4ade80">NORMAL</span></td><td>Normal commercial operations.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>General Aviation / Non-Scheduled PPR Notices (Commercial Flights Unaffected)</h2>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Code</th><th>Window</th><th>FAA NOTAM Notice</th></tr></thead>
+      <tbody><tr><td><strong>IDA</strong></td><td>Jan 01 at 03:23 UTC. → Jan 01 at 14:00 UTC.</td><td class="meta">!IDA 01/008 IDA AD AP CLSD EXC 15MIN PPR 118.5 2701010323-2701011400</td></tr><tr><td><strong>STT</strong></td><td>Dec 30 at 10:00 UTC. → Jan 11 at 22:00 UTC.</td><td class="meta">!TIST 12/021 STT AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 340-201-0098 2612301000-2701112200</td></tr><tr><td><strong>LAX</strong></td><td>May 27 at 18:26 UTC. → May 28 at 16:00 UTC.</td><td class="meta">!LAX 05/277 LAX AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR CTC ATLANTIC AVIATION 310-258-9884 OR SIGNATURE AVIATION 310-410-9605 2605271826-2705281600</td></tr><tr><td><strong>HNL</strong></td><td>Nov 26 at 12:48 UTC. → Dec 29 at 18:00 UTC.</td><td class="meta">!HNL 11/427 HNL AD AP CLSD TO V-22 VTOL 2611261248-2712291800</td></tr><tr><td><strong>SAN</strong></td><td>Oct 01 at 16:33 UTC. → Jan 01 at 08:00 UTC.</td><td class="meta">!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800</td></tr><tr><td><strong>LAS</strong></td><td>Oct 28 at 19:26 UTC. → Jan 27 at 23:00 UTC.</td><td class="meta">!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300</td></tr><tr><td><strong>HNL</strong></td><td>Nov 26 at 12:48 UTC. → Dec 29 at 18:00 UTC.</td><td class="meta">!HNL 11/428 HNL AD AP CLSD TO F-35 VTOL 2611261248-2712291800</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>Official FAA National Airspace System (NAS) public status feed.</span>
+    <span>Auto-generated static build · <a href="api/latest.json">Download Live JSON</a></span>
+  </footer>
+</div>
+<script>
+function filterAirports(q){
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('#apBody tr').forEach(tr => {
+    tr.style.display = (!q || tr.dataset.key.includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

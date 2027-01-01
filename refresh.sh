@@ -7,10 +7,11 @@ ENV_FILE="/srv/ideas/.deploy.env"
 
 cd "$DIR"
 python3 "$DIR/build_site.py"
+rm -rf "$DIR/docs" && cp -a "$DIR/dist" "$DIR/docs" && touch "$DIR/docs/.nojekyll"
 
 # Auto-push to GitHub if git remote 'origin' is configured (triggers free GitHub Pages / Cloudflare Pages rebuild)
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git remote get-url origin >/dev/null 2>&1; then
-  git add dist/
+  git add dist/ docs/
   if ! git diff --cached --quiet; then
     git commit -m "chore(data): auto-refresh FAA NAS status $(date -u +%Y-%m-%dT%H:%MZ)" >/dev/null
     git push origin main >/dev/null 2>&1 || git push origin HEAD >/dev/null 2>&1 || true
