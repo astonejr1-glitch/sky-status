@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2027-01-01T20:20:01Z",
-  "faa_update_time": "Fri Jan 1 20:19:55 2027 GMT",
+  "generated_utc": "2027-01-01T20:30:01Z",
+  "faa_update_time": "Fri Jan 1 20:29:49 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 0,
@@ -25,9 +25,9 @@
       "airport": "ASE",
       "reason": "VOL:Compacted Demand",
       "direction": "Departure",
-      "min_delay": "31 minutes",
-      "max_delay": "45 minutes",
-      "trend": "Increasing",
+      "min_delay": "15 minutes",
+      "max_delay": "29 minutes",
+      "trend": "Decreasing",
       "type": "ARRIVAL_DEPARTURE_DELAY"
     },
     {
