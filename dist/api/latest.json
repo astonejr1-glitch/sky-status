@@ -1,16 +1,23 @@
 {
-  "generated_utc": "2027-01-01T10:52:03Z",
-  "faa_update_time": "Fri Jan 1 10:51:59 2027 GMT",
+  "generated_utc": "2027-01-01T11:00:01Z",
+  "faa_update_time": "Fri Jan 1 10:59:11 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 0,
+    "active_ground_stops": 1,
     "active_ground_delays": 0,
     "active_arr_dep_delays": 0,
     "commercial_closures": 0,
     "ga_ppr_notices": 6,
-    "disrupted_major_hubs": 0
+    "disrupted_major_hubs": 1
   },
-  "ground_stops": [],
+  "ground_stops": [
+    {
+      "airport": "IAH",
+      "reason": "low visibility",
+      "end_time": "6:15 am CST",
+      "type": "GROUND_STOP"
+    }
+  ],
   "ground_delays": [],
   "arrival_departure_delays": [],
   "commercial_closures": [],
@@ -234,11 +241,18 @@
       "name": "George Bush Intercontinental",
       "city": "Houston",
       "state": "TX",
-      "status": "NORMAL",
-      "color": "#4ade80",
-      "severity": 0,
-      "headline": "Normal commercial operations.",
-      "events": []
+      "status": "GROUND STOP",
+      "color": "#ff3b5c",
+      "severity": 4,
+      "headline": "Ground Stop: low visibility (until 6:15 am CST)",
+      "events": [
+        {
+          "airport": "IAH",
+          "reason": "low visibility",
+          "end_time": "6:15 am CST",
+          "type": "GROUND_STOP"
+        }
+      ]
     },
     {
       "iata": "BOS",
