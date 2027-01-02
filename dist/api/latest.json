@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2027-01-02T12:00:01Z",
-  "faa_update_time": "Sat Jan 2 11:59:31 2027 GMT",
+  "generated_utc": "2027-01-02T12:10:01Z",
+  "faa_update_time": "Sat Jan 2 12:09:27 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 0,
