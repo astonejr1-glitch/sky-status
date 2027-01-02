@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2027-01-02T05:50:01Z",
-  "faa_update_time": "Sat Jan 2 05:49:53 2027 GMT",
+  "generated_utc": "2027-01-02T06:00:01Z",
+  "faa_update_time": "Sat Jan 2 05:59:47 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 0,
-    "active_ground_delays": 2,
+    "active_ground_delays": 1,
     "active_arr_dep_delays": 0,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 2
+    "disrupted_major_hubs": 1
   },
   "ground_stops": [],
   "ground_delays": [
@@ -17,13 +17,6 @@
       "reason": "wind",
       "avg_delay": "2 hours and 41 minutes",
       "max_delay": "13 hours and 40 minutes",
-      "type": "GROUND_DELAY"
-    },
-    {
-      "airport": "LAS",
-      "reason": "wind",
-      "avg_delay": "4 hours and 34 minutes",
-      "max_delay": "15 hours and 3 minutes",
       "type": "GROUND_DELAY"
     }
   ],
@@ -146,18 +139,11 @@
       "name": "Harry Reid International",
       "city": "Las Vegas",
       "state": "NV",
-      "status": "GROUND DELAY",
-      "color": "#ff8f2b",
-      "severity": 3,
-      "headline": "Ground Delay: avg 4 hours and 34 minutes, max 15 hours and 3 minutes (wind)",
+      "status": "NORMAL (GA PPR)",
+      "color": "#4ade80",
+      "severity": 1,
+      "headline": "Normal commercial operations.",
       "events": [
-        {
-          "airport": "LAS",
-          "reason": "wind",
-          "avg_delay": "4 hours and 34 minutes",
-          "max_delay": "15 hours and 3 minutes",
-          "type": "GROUND_DELAY"
-        },
         {
           "airport": "LAS",
           "reason": "!LAS 10/160 LAS AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC 24HR PPR 702-261-7775 2610281926-2701272300",
