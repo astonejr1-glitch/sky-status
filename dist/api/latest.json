@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2027-01-02T01:50:01Z",
-  "faa_update_time": "Sat Jan 2 01:49:27 2027 GMT",
+  "generated_utc": "2027-01-02T02:00:01Z",
+  "faa_update_time": "Sat Jan 2 01:59:21 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 2,
@@ -12,15 +12,15 @@
   },
   "ground_stops": [
     {
-      "airport": "FLL",
-      "reason": "other",
-      "end_time": "9:30 pm EST",
-      "type": "GROUND_STOP"
-    },
-    {
       "airport": "SAN",
       "reason": "wind",
       "end_time": "7:00 pm PST",
+      "type": "GROUND_STOP"
+    },
+    {
+      "airport": "FLL",
+      "reason": "other",
+      "end_time": "10:30 pm EST",
       "type": "GROUND_STOP"
     }
   ],
@@ -316,12 +316,12 @@
       "status": "GROUND STOP",
       "color": "#ff3b5c",
       "severity": 4,
-      "headline": "Ground Stop: other (until 9:30 pm EST)",
+      "headline": "Ground Stop: other (until 10:30 pm EST)",
       "events": [
         {
           "airport": "FLL",
           "reason": "other",
-          "end_time": "9:30 pm EST",
+          "end_time": "10:30 pm EST",
           "type": "GROUND_STOP"
         }
       ]
