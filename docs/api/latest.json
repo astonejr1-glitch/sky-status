@@ -1,25 +1,17 @@
 {
-  "generated_utc": "2027-01-02T07:00:01Z",
-  "faa_update_time": "Sat Jan 2 07:00:00 2027 GMT",
+  "generated_utc": "2027-01-02T07:10:01Z",
+  "faa_update_time": "Sat Jan 2 07:09:36 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 0,
-    "active_ground_delays": 1,
+    "active_ground_delays": 0,
     "active_arr_dep_delays": 0,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 1
+    "disrupted_major_hubs": 0
   },
   "ground_stops": [],
-  "ground_delays": [
-    {
-      "airport": "SAN",
-      "reason": "wind",
-      "avg_delay": "2 hours and 41 minutes",
-      "max_delay": "13 hours and 40 minutes",
-      "type": "GROUND_DELAY"
-    }
-  ],
+  "ground_delays": [],
   "arrival_departure_delays": [],
   "commercial_closures": [],
   "ga_notices": [
@@ -345,19 +337,11 @@
       "name": "San Diego International",
       "city": "San Diego",
       "state": "CA",
-      "status": "GROUND DELAY",
-      "color": "#ff8f2b",
-      "severity": 3,
-      "headline": "Ground Delay: avg 2 hours and 41 minutes, max 13 hours and 40 minutes (wind)",
-      "events": [
-        {
-          "airport": "SAN",
-          "reason": "wind",
-          "avg_delay": "2 hours and 41 minutes",
-          "max_delay": "13 hours and 40 minutes",
-          "type": "GROUND_DELAY"
-        }
-      ]
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
     },
     {
       "iata": "IAD",
