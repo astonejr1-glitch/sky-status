@@ -1,26 +1,20 @@
 {
-  "generated_utc": "2027-01-02T02:50:01Z",
-  "faa_update_time": "Sat Jan 2 02:49:24 2027 GMT",
+  "generated_utc": "2027-01-02T03:00:01Z",
+  "faa_update_time": "Sat Jan 2 02:59:18 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 2,
+    "active_ground_stops": 1,
     "active_ground_delays": 2,
     "active_arr_dep_delays": 1,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 4
+    "disrupted_major_hubs": 3
   },
   "ground_stops": [
     {
       "airport": "SAN",
       "reason": "wind",
       "end_time": "7:00 pm PST",
-      "type": "GROUND_STOP"
-    },
-    {
-      "airport": "FLL",
-      "reason": "other",
-      "end_time": "10:30 pm EST",
       "type": "GROUND_STOP"
     }
   ],
@@ -304,18 +298,11 @@
       "name": "Fort Lauderdale-Hollywood International",
       "city": "Fort Lauderdale",
       "state": "FL",
-      "status": "GROUND STOP",
-      "color": "#ff3b5c",
-      "severity": 4,
-      "headline": "Ground Stop: other (until 10:30 pm EST)",
-      "events": [
-        {
-          "airport": "FLL",
-          "reason": "other",
-          "end_time": "10:30 pm EST",
-          "type": "GROUND_STOP"
-        }
-      ]
+      "status": "NORMAL",
+      "color": "#4ade80",
+      "severity": 0,
+      "headline": "Normal commercial operations.",
+      "events": []
     },
     {
       "iata": "MSP",
