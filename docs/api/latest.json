@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2027-01-02T15:40:01Z",
-  "faa_update_time": "Sat Jan 2 15:39:48 2027 GMT",
+  "generated_utc": "2027-01-02T15:50:01Z",
+  "faa_update_time": "Sat Jan 2 15:49:24 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 1,
     "active_ground_delays": 4,
-    "active_arr_dep_delays": 1,
+    "active_arr_dep_delays": 3,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
-    "disrupted_major_hubs": 0
+    "disrupted_major_hubs": 1
   },
   "ground_stops": [
     {
@@ -49,6 +49,24 @@
     }
   ],
   "arrival_departure_delays": [
+    {
+      "airport": "EGE",
+      "reason": "ZDV / VOL:Volume",
+      "direction": "Arrival",
+      "min_delay": "16 minutes",
+      "max_delay": "30 minutes",
+      "trend": "Increasing",
+      "type": "ARRIVAL_DEPARTURE_DELAY"
+    },
+    {
+      "airport": "MIA",
+      "reason": "TM Initiatives:ESP:VOL",
+      "direction": "Departure",
+      "min_delay": "16 minutes",
+      "max_delay": "30 minutes",
+      "trend": "Increasing",
+      "type": "ARRIVAL_DEPARTURE_DELAY"
+    },
     {
       "airport": "OPF",
       "reason": "VOL:Volume",
@@ -207,11 +225,21 @@
       "name": "Miami International",
       "city": "Miami",
       "state": "FL",
-      "status": "NORMAL",
-      "color": "#4ade80",
-      "severity": 0,
-      "headline": "Normal commercial operations.",
-      "events": []
+      "status": "DELAYS",
+      "color": "#f5be36",
+      "severity": 2,
+      "headline": "Departure delays 16 minutes\u201330 minutes (TM Initiatives:ESP:VOL)",
+      "events": [
+        {
+          "airport": "MIA",
+          "reason": "TM Initiatives:ESP:VOL",
+          "direction": "Departure",
+          "min_delay": "16 minutes",
+          "max_delay": "30 minutes",
+          "trend": "Increasing",
+          "type": "ARRIVAL_DEPARTURE_DELAY"
+        }
+      ]
     },
     {
       "iata": "CLT",
