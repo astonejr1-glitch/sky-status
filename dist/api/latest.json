@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2027-01-02T15:20:02Z",
-  "faa_update_time": "Sat Jan 2 15:19:17 2027 GMT",
+  "generated_utc": "2027-01-02T15:30:01Z",
+  "faa_update_time": "Sat Jan 2 15:29:54 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 1,
-    "active_ground_delays": 3,
+    "active_ground_delays": 4,
     "active_arr_dep_delays": 1,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
@@ -34,6 +34,13 @@
       "type": "GROUND_DELAY"
     },
     {
+      "airport": "MTJ",
+      "reason": "airport volume",
+      "avg_delay": "1 hour and 1 minute",
+      "max_delay": "1 hour and 59 minutes",
+      "type": "GROUND_DELAY"
+    },
+    {
       "airport": "EGE",
       "reason": "airport volume",
       "avg_delay": "1 hour and 43 minutes",
@@ -46,8 +53,8 @@
       "airport": "OPF",
       "reason": "VOL:Volume",
       "direction": "Departure",
-      "min_delay": "16 minutes",
-      "max_delay": "30 minutes",
+      "min_delay": "31 minutes",
+      "max_delay": "45 minutes",
       "trend": "Increasing",
       "type": "ARRIVAL_DEPARTURE_DELAY"
     }
