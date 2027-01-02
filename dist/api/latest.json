@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2027-01-02T02:10:01Z",
-  "faa_update_time": "Sat Jan 2 02:09:51 2027 GMT",
+  "generated_utc": "2027-01-02T02:20:01Z",
+  "faa_update_time": "Sat Jan 2 02:19:45 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 2,
     "active_ground_delays": 2,
-    "active_arr_dep_delays": 2,
+    "active_arr_dep_delays": 1,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
     "disrupted_major_hubs": 4
@@ -41,15 +41,6 @@
     }
   ],
   "arrival_departure_delays": [
-    {
-      "airport": "ASE",
-      "reason": "WX:Wind",
-      "direction": "Departure",
-      "min_delay": "1 hour and 1 minute",
-      "max_delay": "1 hour and 15 minutes",
-      "trend": "Increasing",
-      "type": "ARRIVAL_DEPARTURE_DELAY"
-    },
     {
       "airport": "MIA",
       "reason": "VOL:Volume",
