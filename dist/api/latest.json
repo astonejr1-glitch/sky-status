@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2027-01-02T14:50:01Z",
-  "faa_update_time": "Sat Jan 2 14:49:15 2027 GMT",
+  "generated_utc": "2027-01-02T15:00:01Z",
+  "faa_update_time": "Sat Jan 2 14:59:44 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
     "active_ground_stops": 0,
     "active_ground_delays": 3,
-    "active_arr_dep_delays": 0,
+    "active_arr_dep_delays": 1,
     "commercial_closures": 0,
     "ga_ppr_notices": 5,
     "disrupted_major_hubs": 0
@@ -34,7 +34,17 @@
       "type": "GROUND_DELAY"
     }
   ],
-  "arrival_departure_delays": [],
+  "arrival_departure_delays": [
+    {
+      "airport": "OPF",
+      "reason": "VOL:Volume",
+      "direction": "Departure",
+      "min_delay": "16 minutes",
+      "max_delay": "30 minutes",
+      "trend": "Increasing",
+      "type": "ARRIVAL_DEPARTURE_DELAY"
+    }
+  ],
   "commercial_closures": [],
   "ga_notices": [
     {
