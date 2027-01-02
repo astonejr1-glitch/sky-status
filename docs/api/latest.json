@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2027-01-02T01:40:01Z",
-  "faa_update_time": "Sat Jan 2 01:39:44 2027 GMT",
+  "generated_utc": "2027-01-02T01:50:01Z",
+  "faa_update_time": "Sat Jan 2 01:49:27 2027 GMT",
   "source": "FAA National Airspace System (NAS) Status",
   "summary": {
-    "active_ground_stops": 1,
+    "active_ground_stops": 2,
     "active_ground_delays": 2,
     "active_arr_dep_delays": 2,
     "commercial_closures": 0,
@@ -15,6 +15,12 @@
       "airport": "FLL",
       "reason": "other",
       "end_time": "9:30 pm EST",
+      "type": "GROUND_STOP"
+    },
+    {
+      "airport": "SAN",
+      "reason": "wind",
+      "end_time": "7:00 pm PST",
       "type": "GROUND_STOP"
     }
   ],
@@ -402,11 +408,17 @@
       "name": "San Diego International",
       "city": "San Diego",
       "state": "CA",
-      "status": "GROUND DELAY",
-      "color": "#ff8f2b",
-      "severity": 3,
-      "headline": "Ground Delay: avg 1 hour and 41 minutes, max 13 hours and 38 minutes (thunderstorms)",
+      "status": "GROUND STOP",
+      "color": "#ff3b5c",
+      "severity": 4,
+      "headline": "Ground Stop: wind (until 7:00 pm PST)",
       "events": [
+        {
+          "airport": "SAN",
+          "reason": "wind",
+          "end_time": "7:00 pm PST",
+          "type": "GROUND_STOP"
+        },
         {
           "airport": "SAN",
           "reason": "thunderstorms",
